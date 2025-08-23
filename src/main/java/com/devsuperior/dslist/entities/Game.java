@@ -2,6 +2,7 @@ package com.devsuperior.dslist.entities;
 
 import java.util.Objects;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -16,86 +17,101 @@ public class Game {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String titulo;
-    private Integer ano;
-    private String genero;
-    private String plataforma;
+    
+    private String title;
+
+    @Column(name = "game_year")
+    private Integer year;
+    private String genre;
+    private String platforms;
     private double score;
-    private String imagUrl;
-    private String breveDescricao;
-    private String longaDescricao;
+    private String imgUrl;
+
+    //Macete para uma cadeia de texto muito longa
+
+    @Column(columnDefinition = "TEXT")
+    private String shortDescription;
+
+    @Column(columnDefinition = "TEXT")
+    private String longDescription;
 
     public Game(){
     }
 
-    public Game(Long id, String titulo, Integer ano, String genero, String plataforma, double score, String imagUrl,
-    String breveDescricao,String longaDescricao){
+    public Game(Long id, String title, Integer year, String genre, String platforms, double score, String imgUrl,
+    String shortDescription,String longDescription){
         this.id = id;
-        this.titulo = titulo;
-        this.ano = ano;
-        this.genero = genero;
-        this.plataforma = plataforma;
+        this.title = title;
+        this.year = year;
+        this.genre = genre;
+        this.platforms = platforms;
         this.score = score;
-        this.imagUrl = imagUrl;
-        this.breveDescricao = breveDescricao;
-        this.longaDescricao = longaDescricao;
+        this.imgUrl = imgUrl;
+        this.shortDescription = shortDescription;
+        this.longDescription = longDescription;
     }
 
     //getters
     public Long getId(){
         return this.id;
     }
-    public String getTitulo(){
-        return this.titulo;
-    }
-    public Integer getAno(){
-        return this.ano;
-    }
-    public String getGenero(){
-        return this.genero;
-    }
-    public String getPlataforma(){
-        return this.plataforma;
-    }
-    public double getScore(){
-        return this.score;
-    }
-    public String getImagUr(){
-        return this.imagUrl;
-    }
-    public String getBreveDescricao(){
-        return this.breveDescricao;
-    }
-    public String getLongaDescricao(){
-        return this.longaDescricao;
-    }
-    //setters
     public void setId(Long id){
         this.id = id;
     }
-    public void setTitulo(String titulo){
-        this.titulo = titulo;
+
+    public String getTitle(){
+        return this.title;
     }
-    public void setAno(Integer ano){
-        this.ano = ano;
+    public void setTitle(String title){
+        this.title = title;
     }
-    public void setGenero(String genero){
-        this.genero = genero;
+
+    public Integer getYear(){
+        return this.year;
     }
-    public void setPlataforma(String plataforma){
-        this.plataforma = plataforma;
+    public void setYear(Integer year){
+        this.year = year;
+    }
+    public String getGenre(){
+        return this.genre;
+    }
+    public void setGenre(String genre){
+        this.genre = genre;
+    }
+
+    public String getPlatforms(){
+        return this.platforms;
+    }
+    public void setPlatforms(String platforms){
+        this.platforms = platforms;
+    }
+
+    public double getScore(){
+        return this.score;
     }
     public void setScore(double score){
         this.score = score;
     }
-    public void setImagUr(String imagUr){
-        this.imagUrl = imagUr;
+
+    public String getImgUr(){
+        return this.imgUrl;
     }
-    public void setBreveDescricao(String breveDescricao){
-        this.breveDescricao = breveDescricao;
+    public void setImgUr(String imgUrl){
+        this.imgUrl = imgUrl;
     }
-    public void setLongaDescricao(String longaDescricao){
-        this.longaDescricao = longaDescricao;
+
+    public String getShortDescription(){
+        return this.shortDescription;
+    }
+    public void setShortDescription(String shortDescription){
+        this.shortDescription = shortDescription;
+    }
+
+    public String getLongDescription(){
+        return this.longDescription;
+    }
+    public void setLongDescription(String longDescription){
+        this.longDescription = longDescription;
     }
 
     @Override
